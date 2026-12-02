@@ -1,0 +1,381 @@
+:root {
+    --kolor-blad: #d9381e;
+    --tlo: #ffffff;
+    --tekst: #1b2030;
+    --akcent: #3338c9;
+    --akcent-ciemny: #24289a;
+    --odstep: 1rem;
+}
+[data-theme="dark"] {
+    --kolor-blad: #ff6b6b;
+    --tlo: #1b2030;
+    --tekst: #ffffff;
+    --akcent: #5257e6;
+    --akcent-ciemny: #7377f0;
+    --odstep: 1rem;
+}   
+
+#theme-toggle {
+    height: 2.5rem;
+    width: 2.5rem;
+    padding: 0;
+    border-radius: 50%;
+    background-color: var(--akcent);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    border: none;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+#theme-toggle svg {
+    fill: #ffffff;
+}
+
+#theme-toggle svg:last-child {
+    display: none;
+}
+
+[data-theme="dark"] #theme-toggle svg:first-child {
+    display: none;
+}
+
+[data-theme="dark"] #theme-toggle svg:last-child {
+    display: block;
+}
+
+#theme-toggle:focus-visible {
+    outline: 3px solid var(--akcent);
+    outline-offset: 3px;
+}
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+
+body {
+    margin: 0;
+    background: var(--tlo);
+    color: var(--tekst);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+ 
+img {
+    max-width: 100%;
+    height: auto;
+}
+ 
+.kontener {
+    max-width: 1100px;
+    margin-inline: auto;
+    padding-inline: var(--odstep);
+}
+ 
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--odstep);
+}
+ 
+.katalog {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--odstep);
+}
+ 
+.karta {
+    padding: var(--odstep);
+    border: 1px solid var(--tekst);
+}
+ 
+input,
+select,
+textarea {
+    width: 100%;
+    max-width: 100%;
+}
+ 
+a {
+    color: var(--akcent);
+}
+ 
+a:hover,
+button:hover {
+    color: var(--akcent-ciemny);
+    text-decoration-thickness: 2px;
+}
+ 
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--akcent);
+    outline-offset: 3px;
+}
+.karta {
+    margin-bottom: var(--odstep);
+}
+.buttons_coll{
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--odstep);
+    align-items: flex-start;
+}
+.buttony{
+    height: 90px;
+    width: 160px;
+    box-sizing: border-box;
+}
+.blad {
+    color: var(--kolor-blad);
+    font-weight: bold;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-block: 1rem;
+}
+
+table, th, td {
+    border: 1px solid var(--tekst);
+}
+
+th, td {
+    padding: 0.75rem;
+    text-align: left;
+}
+
+.film-karta {
+    margin-bottom: 2rem;
+}
+
+.film-ramka {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    min-width: 200px;
+    min-height: 200px;
+    border: 0;
+}
+.admin-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding-block: 2rem;
+}
+
+.login-form {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    column-gap: 1rem;
+    row-gap: 1.25rem;
+    max-width: 560px;
+    width: 100%;
+    padding: 1.5rem;
+    border: 4px solid var(--tekst);
+    border-radius: 12px;
+    background: var(--tlo);
+}
+
+.login-form h1 {
+    grid-column: 1 / -1;
+    margin: 0 0 0.5rem;
+    text-align: center;
+}
+
+.login-form .blad {
+    grid-column: 1 / -1;
+}
+
+.login-form label {
+    font-weight: 400;
+}
+
+.login-form input,
+.login-form button {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    font: inherit;
+}
+
+.login-form input {
+    border: 1px solid #888;
+    border-radius: 6px;
+    background: var(--tlo);
+    color: var(--tekst);
+}
+
+.login-form button {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: auto;
+    min-width: 8rem;
+    cursor: pointer;
+    margin-top: 0.25rem;
+    border: 0;
+    border-radius: 6px;
+    background: var(--akcent);
+    color: #fff;
+    font-weight: 700;
+}
+
+.login-form button:hover {
+    background: var(--akcent-ciemny);
+}
+
+.admin-content {
+    width: 100%;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--odstep);
+    width: 100%;
+}
+
+.logout-form {
+    margin: 0;
+}
+
+.admin-form {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 760px;
+    margin-block: 1rem;
+    padding: 1.25rem;
+    border: 2px solid var(--tekst);
+    border-radius: 8px;
+}
+
+.admin-form input:not([type="checkbox"]),
+.admin-form textarea {
+    padding: 0.65rem;
+    border: 1px solid #888;
+    border-radius: 4px;
+    background: var(--tlo);
+    color: var(--tekst);
+    font: inherit;
+}
+
+.admin-form textarea {
+    min-height: 12rem;
+    resize: vertical;
+}
+
+.admin-form .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.admin-form input[type="checkbox"] {
+    width: auto;
+}
+
+.admin-form button {
+    justify-self: start;
+    padding: 0.65rem 1rem;
+    border: 0;
+    border-radius: 6px;
+    background: var(--akcent);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.admin-form button:hover {
+    background: var(--akcent-ciemny);
+}
+
+.admin-pages-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-block: 1.5rem;
+    overflow: hidden;
+    border: 1px solid var(--akcent);
+    border-radius: 12px;
+}
+
+.admin-page-box {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    border-right: 1px solid var(--akcent);
+    border-bottom: 1px solid var(--akcent);
+    background: var(--tlo);
+}
+
+.admin-page-box:nth-child(even) {
+    border-right: 0;
+}
+
+.admin-page-box:last-child,
+.admin-page-box:nth-child(odd):nth-last-child(2) {
+    border-bottom: 0;
+}
+
+.admin-page-box h2 {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.admin-page-box p {
+    margin: 0;
+}
+
+.admin-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+}
+
+.admin-page-actions a {
+    display: inline-block;
+    padding: 0.4rem 0.75rem;
+    border-radius: 5px;
+    background: var(--akcent);
+    color: #fff;
+    text-decoration: none;
+}
+
+.admin-page-actions a:hover {
+    background: var(--akcent-ciemny);
+    color: #fff;
+}
+
+@media (max-width: 480px) {
+    .login-form {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    .login-form h1,
+    .login-form button {
+        grid-column: 1;
+    }
+
+    .admin-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+@media (min-width: 768px) {
+    .katalog {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
